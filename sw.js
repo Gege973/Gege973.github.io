@@ -1,5 +1,5 @@
 // Service worker minimal : l'app fonctionne hors-ligne après la 1re visite.
-const CACHE = "missions-jv-v21";
+const CACHE = "missions-jv-v23";
 const SHELL = ["/", "/manifest.json", "/favicon.ico", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -21,7 +21,7 @@ self.addEventListener("fetch", (e) => {
   // Pages : réseau d'abord (toujours la dernière version), cache en secours hors-ligne.
   if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: "reload", credentials: "same-origin" })
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put("/", copy));

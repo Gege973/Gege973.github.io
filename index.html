@@ -25,11 +25,20 @@
     <div id="root"></div>
     <script>
       if ("serviceWorker" in navigator) {
+        var jvHadController = !!navigator.serviceWorker.controller;
+        var jvReloaded = false;
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (!jvHadController || jvReloaded) return;
+          jvReloaded = true;
+          window.location.reload();
+        });
         window.addEventListener("load", function () {
-          navigator.serviceWorker.register("/sw.js").catch(function () {});
+          navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function (reg) {
+            reg.update().catch(function () {});
+          }).catch(function () {});
         });
       }
     </script>
-  <script src="/_expo/static/js/web/index-3d32f31e3c28d339a63922fea1fa6bfd.js" defer></script>
+  <script src="/_expo/static/js/web/index-2ff8fd4c52a4565448dda82743aac563.js" defer></script>
 </body>
 </html>
