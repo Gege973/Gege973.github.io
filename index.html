@@ -17,6 +17,11 @@
       html, body { height: 100%; background: #5C2E14; }
       body { overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
       #root { display: flex; height: 100%; flex: 1; }
+      @keyframes jvRelSpin{0%{transform:rotate(0)}16%{transform:rotate(360deg)}100%{transform:rotate(360deg)}}
+      [data-jv="relance-target"]{transition:background-color .25s,border-color .25s,box-shadow .25s}
+      [data-jv-pink]{background-color:#F07EC6!important;border-color:#B63B72!important;box-shadow:inset 0 3px 0 #F78FDC,inset 0 -4px 0 #D84F95,0 4px 0 rgba(120,30,80,.3)!important}
+      [data-jv-pink] *{color:#B63D73!important}
+      [data-jv-pink] svg{stroke:#B63D73!important}
     </style>
   <meta name="theme-color" content="#5C2E14">
 <link rel="icon" href="/favicon.ico" /></head>
@@ -39,6 +44,6 @@
         });
       }
     </script>
-  <script src="/_expo/static/js/web/index-7fda9157a6afe7a36d63628f801af4a3.js" defer></script>
+  <script src="/_expo/static/js/web/index-8cf6083fe6aa8d22eea66d0ba5c6fd49.js" defer></script>
 </body>
 </html>
