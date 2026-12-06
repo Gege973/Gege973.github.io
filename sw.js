@@ -1,5 +1,5 @@
 // Service worker minimal : l'app fonctionne hors-ligne après la 1re visite.
-const CACHE = "missions-jv-v40";
+const CACHE = "missions-jv-v43";
 const SHELL = ["/", "/manifest.json", "/favicon.ico", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -17,6 +17,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname === "/steps-config.json") return; // toujours depuis le réseau
 
   // Pages : réseau d'abord (toujours la dernière version), cache en secours hors-ligne.
   if (req.mode === "navigate") {
