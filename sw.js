@@ -1,5 +1,5 @@
 // Service worker minimal : l'app fonctionne hors-ligne après la 1re visite.
-const CACHE = "missions-jv-v46";
+const CACHE = "missions-jv-v47";
 const SHELL = ["/", "/manifest.json", "/favicon.ico", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
